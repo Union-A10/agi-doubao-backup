@@ -1,0 +1,451 @@
+{
+  "version": "3.0",
+  "last_updated": "2026-04-05T23:00:00+08:00",
+  "skills": [
+    {
+      "id": "sysmon",
+      "name": "系统监控",
+      "type": "system",
+      "entry": "sysmon.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "监控系统状态，包括CPU、内存、磁盘、网络。当用户询问'系统怎么样'、'服务器状态'、'查看资源'、'性能监控'、'负载情况'时触发。支持一次性查询和持续监控。",
+      "health_score": 95,
+      "status": "active",
+      "permissions": "read",
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/sysmon/",
+      "docs": "# 系统监控 - 监控系统状态，包括CPU、内存、磁盘、网络。当用户询问'系统怎么样'、'服务器状态'、'查看资源'、\n\n## 功能\n监控系统状态，包括CPU、内存、磁盘、网络。当用户询问'系统怎么样'、'服务器状态'、'查看资源'、'性能监控'、'负载情况'时触发。支持一次性查询和持续监控。\n\n## 使用方式\n```bash\nskill sysmon [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "hunyuan3d",
+      "name": "混元3D生成",
+      "type": "media",
+      "entry": "hunyuan3d.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "腾讯混元3D模型生成服务。当用户需要'生成3D模型'、'创建3D物体'、'3D建模'、'生成立体模型'时触发。支持GLB/OBJ格式输出。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "write",
+      "isolation": "docker",
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/hunyuan3d/",
+      "docs": "# 混元3D生成 - 腾讯混元3D模型生成服务。当用户需要'生成3D模型'、'创建3D物体'、'3D建模'、'生成立体模型\n\n## 功能\n腾讯混元3D模型生成服务。当用户需要'生成3D模型'、'创建3D物体'、'3D建模'、'生成立体模型'时触发。支持GLB/OBJ格式输出。\n\n## 使用方式\n```bash\nskill hunyuan3d [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "media-tool",
+      "name": "媒体处理工具",
+      "type": "media",
+      "entry": "media-tool.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "图片和视频格式转换与处理。当用户需要'格式转换'、'视频转码'、'压缩图片'、'音视频处理'时触发。支持批量处理。",
+      "health_score": 90,
+      "status": "active",
+      "permissions": "write",
+      "isolation": "docker",
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/media-tool/",
+      "docs": "# 媒体处理工具 - 图片和视频格式转换与处理。当用户需要'格式转换'、'视频转码'、'压缩图片'、'音视频处理'时触发。\n\n## 功能\n图片和视频格式转换与处理。当用户需要'格式转换'、'视频转码'、'压缩图片'、'音视频处理'时触发。支持批量处理。\n\n## 使用方式\n```bash\nskill media-tool [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "akshare",
+      "name": "AKShare金融数据",
+      "type": "data",
+      "entry": "akshare.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "AKShare金融数据查询。当用户询问'股票行情'、'期货数据'、'基金净值'、'实时报价'、'K线图'、'涨跌停'时触发。提供实时金融数据。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "read",
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/akshare/",
+      "docs": "# AKShare金融数据 - AKShare金融数据查询。当用户询问'股票行情'、'期货数据'、'基金净值'、'实时报价'、'K线\n\n## 功能\nAKShare金融数据查询。当用户询问'股票行情'、'期货数据'、'基金净值'、'实时报价'、'K线图'、'涨跌停'时触发。提供实时金融数据。\n\n## 使用方式\n```bash\nskill akshare [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "fin-research",
+      "name": "金融研究工具",
+      "type": "data",
+      "entry": "fin-research.sh",
+      "path": "/root/skills/core/fin-research/",
+      "description": "股票分析与研报生成。当用户需要'基本面分析'、'财务指标'、'估值分析'、'行业研究'、'研报摘要'时触发。依赖akshare提供数据。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "read",
+      "dependencies": [
+        "akshare"
+      ],
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/fin-research/",
+      "docs": "# 金融研究工具 - 股票分析与研报生成。当用户需要'基本面分析'、'财务指标'、'估值分析'、'行业研究'、'研报摘要'\n\n## 功能\n股票分析与研报生成。当用户需要'基本面分析'、'财务指标'、'估值分析'、'行业研究'、'研报摘要'时触发。依赖akshare提供数据。\n\n## 使用方式\n```bash\nskill fin-research [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "doc-research",
+      "name": "文档研究",
+      "type": "research",
+      "entry": "doc-research.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "文档分析与摘要生成。当用户上传PDF/Word文档并需要'提取摘要'、'理解内容'、'文档分析'、'关键信息提取'时触发。支持多格式文档。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "read",
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/doc-research/",
+      "docs": "# 文档研究 - 文档分析与摘要生成。当用户上传PDF/Word文档并需要'提取摘要'、'理解内容'、'文档分析'、'\n\n## 功能\n文档分析与摘要生成。当用户上传PDF/Word文档并需要'提取摘要'、'理解内容'、'文档分析'、'关键信息提取'时触发。支持多格式文档。\n\n## 使用方式\n```bash\nskill doc-research [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "code-gen",
+      "name": "代码生成器",
+      "type": "dev",
+      "entry": "code-gen.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "智能代码片段生成。当用户请求'写代码'、'生成函数'、'代码片段'、'编程帮助'、'示例代码'时触发。支持多语言，可Docker隔离执行。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "write",
+      "isolation": "docker",
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/code-gen/",
+      "docs": "# 代码生成器 - 智能代码片段生成。当用户请求'写代码'、'生成函数'、'代码片段'、'编程帮助'、'示例代码'时触发\n\n## 功能\n智能代码片段生成。当用户请求'写代码'、'生成函数'、'代码片段'、'编程帮助'、'示例代码'时触发。支持多语言，可Docker隔离执行。\n\n## 使用方式\n```bash\nskill code-gen [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "deep-research",
+      "name": "深度研究",
+      "type": "research",
+      "entry": "deep-research.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "多源数据深度调研。当用户需要'市场调研'、'竞品分析'、'行业研究'、'深度调查'、'多角度分析'时触发。可调用多个数据源。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "write",
+      "isolation": "docker",
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/deep-research/",
+      "docs": "# 深度研究 - 多源数据深度调研。当用户需要'市场调研'、'竞品分析'、'行业研究'、'深度调查'、'多角度分析'时\n\n## 功能\n多源数据深度调研。当用户需要'市场调研'、'竞品分析'、'行业研究'、'深度调查'、'多角度分析'时触发。可调用多个数据源。\n\n## 使用方式\n```bash\nskill deep-research [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "video-gen",
+      "name": "视频生成",
+      "type": "media",
+      "entry": "video-gen.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "豆包图生视频生成。当用户提供图片并要求'生成视频'、'图转视频'、'视频创作'、'动态内容'时触发。支持多种时长和分辨率。",
+      "health_score": 80,
+      "status": "active",
+      "permissions": "write",
+      "isolation": "docker",
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/video-gen/",
+      "docs": "# 视频生成 - 豆包图生视频生成。当用户提供图片并要求'生成视频'、'图转视频'、'视频创作'、'动态内容'时触发。\n\n## 功能\n豆包图生视频生成。当用户提供图片并要求'生成视频'、'图转视频'、'视频创作'、'动态内容'时触发。支持多种时长和分辨率。\n\n## 使用方式\n```bash\nskill video-gen [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "lightpanda-fetch",
+      "name": "Lightpanda网页抓取",
+      "type": "web",
+      "entry": "lightpanda-fetch.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "Lightpanda无头浏览器网页抓取。当用户需要'抓取网页'、'获取动态内容'、'JS渲染页面'、'爬取数据'时触发。Docker隔离执行。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "read",
+      "isolation": "docker",
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/lightpanda-fetch/",
+      "docs": "# Lightpanda网页抓取 - Lightpanda无头浏览器网页抓取。当用户需要'抓取网页'、'获取动态内容'、'JS渲染页面'、\n\n## 功能\nLightpanda无头浏览器网页抓取。当用户需要'抓取网页'、'获取动态内容'、'JS渲染页面'、'爬取数据'时触发。Docker隔离执行。\n\n## 使用方式\n```bash\nskill lightpanda-fetch [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "orchestrator",
+      "name": "多系统任务编排器",
+      "type": "orchestrator",
+      "entry": "orchestrator.sh",
+      "path": "/root/skills/core/orchestrator/",
+      "description": "多系统任务编排器。当用户需要'复杂任务'、'多步骤执行'、'任务调度'、'优先级管理'、'并行执行'时触发。支持多Skill协调。",
+      "health_score": 100,
+      "status": "active",
+      "priority": 9,
+      "permissions": "execute",
+      "capabilities": [
+        "multi-skill-parallel",
+        "task-orchestration",
+        "priority-queue"
+      ],
+      "dependencies": [
+        "sysmon",
+        "akshare"
+      ],
+      "database": {
+        "tasks_table": "agent_tasks",
+        "subtasks_table": "task_dependencies",
+        "logs_file": "/root/skills/core/orchestrator/logs/orc.log"
+      },
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/orchestrator/",
+      "docs": "# 多系统任务编排器 - 多系统任务编排器。当用户需要'复杂任务'、'多步骤执行'、'任务调度'、'优先级管理'、'并行执行'\n\n## 功能\n多系统任务编排器。当用户需要'复杂任务'、'多步骤执行'、'任务调度'、'优先级管理'、'并行执行'时触发。支持多Skill协调。\n\n## 使用方式\n```bash\nskill orchestrator [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "lark-cli",
+      "name": "飞书CLI工具",
+      "type": "web",
+      "entry": "lark-cli",
+      "path": "/usr/bin/",
+      "docker_container": "skill-sandbox",
+      "description": "飞书开放平台命令行工具。当用户需要'发送飞书消息'、'创建飞书群'、'日历管理'、'多维表格操作'、'飞书文档'时触发。Bot身份执行。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "execute",
+      "cli_path": "/usr/bin/lark-cli",
+      "version": "1.0.0",
+      "capabilities": [
+        "im-send-message",
+        "im-create-chat",
+        "calendar-manage",
+        "base-operation",
+        "docs-access",
+        "drive-files",
+        "contact-search"
+      ],
+      "config": {
+        "config_path": "/root/.lark-cli/config.json",
+        "api_base": "https://open.feishu.cn/open-apis",
+        "token_ttl": 7200
+      },
+      "restrictions": [
+        "Bot身份仅支持70%功能",
+        "User搜索/历史记录需OAuth授权",
+        "token需每2小时刷新"
+      ],
+      "dependencies": [],
+      "scripts_dir": "/root/skills/scripts/lark-cli/",
+      "docs": "# 飞书CLI工具 - 飞书开放平台命令行工具。当用户需要'发送飞书消息'、'创建飞书群'、'日历管理'、'多维表格操作'、\n\n## 功能\n飞书开放平台命令行工具。当用户需要'发送飞书消息'、'创建飞书群'、'日历管理'、'多维表格操作'、'飞书文档'时触发。Bot身份执行。\n\n## 使用方式\n```bash\nskill lark-cli [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "officecli",
+      "name": "OfficeCLI文档工具",
+      "type": "office",
+      "entry": "officecli.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "Office文档CLI工具。当用户需要'创建Word'、'生成Excel'、'制作PPT'、'文档转换'、'批量处理Office文件'时触发。支持docx/xlsx/pptx。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "write",
+      "binary_path": "/usr/local/bin/officecli",
+      "version": "1.0.32",
+      "capabilities": [
+        "pptx",
+        "docx",
+        "xlsx",
+        "batch",
+        "merge",
+        "validate"
+      ],
+      "scripts_dir": "/root/skills/scripts/officecli/",
+      "docs": "# OfficeCLI文档工具 - Office文档CLI工具。当用户需要'创建Word'、'生成Excel'、'制作PPT'、'文档转\n\n## 功能\nOffice文档CLI工具。当用户需要'创建Word'、'生成Excel'、'制作PPT'、'文档转换'、'批量处理Office文件'时触发。支持docx/xlsx/pptx。\n\n## 使用方式\n```bash\nskill officecli [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "id": "data-pipeline",
+      "name": "数据管道",
+      "type": "orchestrator",
+      "entry": "cron-pipeline.sh",
+      "path": "/root/skills/cli-tools/",
+      "description": "定时任务调度与飞书消息推送。当用户需要'定时任务'、'cron调度'、'每日推送'、'定时报告'、'自动化执行'时触发。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "execute",
+      "params": {
+        "pipeline_type": "daily-sysmon|hourly-finance",
+        "description": "执行指定的定时推送任务"
+      },
+      "examples": [
+        "skill data-pipeline daily-sysmon",
+        "skill data-pipeline hourly-finance"
+      ],
+      "version": "1.0.0",
+      "scripts_dir": "/root/skills/scripts/data-pipeline/",
+      "docs": "# 数据管道 - 定时任务调度与飞书消息推送。当用户需要'定时任务'、'cron调度'、'每日推送'、'定时报告'、'\n\n## 功能\n定时任务调度与飞书消息推送。当用户需要'定时任务'、'cron调度'、'每日推送'、'定时报告'、'自动化执行'时触发。\n\n## 使用方式\n```bash\nskill data-pipeline [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径"
+    },
+    {
+      "name": "astock_feishu",
+      "type": "data",
+      "permission": "write",
+      "health": 100,
+      "command": "/root/skills/cli-tools/astock_feishu.sh",
+      "description": "采集A股实时行情并发送飞书卡片。当用户需要'实时股价'、'涨跌停统计'、'指数行情'、'A股数据推送'时触发。自动发送到飞书。",
+      "version": "1.0",
+      "scripts_dir": "/root/skills/scripts/astock_feishu/",
+      "docs": "# astock_feishu - 采集A股实时行情并发送飞书卡片。当用户需要'实时股价'、'涨跌停统计'、'指数行情'、'A股数据推送\n\n## 功能\n采集A股实时行情并发送飞书卡片。当用户需要'实时股价'、'涨跌停统计'、'指数行情'、'A股数据推送'时触发。自动发送到飞书。\n\n## 使用方式\n```bash\nskill astock_feishu [参数]\n```\n\n## 返回值\n操作结果或生成的文件路径",
+      "id": "astock_feishu"
+    },
+    {
+      "name": "amap-lbs",
+      "type": "location",
+      "permission": "read",
+      "path": "cli-tools/amap-lbs.sh",
+      "description": "高德地图 LBS 服务，支持 POI 搜索、路径规划、旅游规划",
+      "keywords": [
+        "高德",
+        "地图",
+        "搜索",
+        "路线",
+        "POI",
+        "amap",
+        "lbs"
+      ],
+      "requires": [
+        "amap_api_key"
+      ],
+      "source": "ModelScope @AMap-Web/amap-lbs-skill",
+      "id": "amap-lbs"
+    },
+    {
+      "id": "n8n-workflow-automation",
+      "name": "N8N工作流设计器",
+      "type": "workflow",
+      "entry": "n8n-workflow-automation",
+      "path": "/opt/skills/n8n-workflow-automation/",
+      "docker_container": "skill-sandbox",
+      "description": "设计企业级N8N工作流。触发词：'设计工作流'、'N8N'、'工作流编排'、'自动化流程'、'添加重试机制'、'幂等性'。支持Cron/Webhook触发、错误处理+重试、日志审计、人工审批队列。",
+      "health_score": 100,
+      "status": "active",
+      "permissions": "read",
+      "version": "1.0.0",
+      "source": "ModelScope @KOwl64/n8n-workflow-automation",
+      "capabilities": [
+        "workflow-design",
+        "idempotency",
+        "error-handling",
+        "retry-backoff",
+        "audit-logging",
+        "hitl-queue",
+        "n8n-json-export"
+      ],
+      "keywords": [
+        "n8n",
+        "workflow",
+        "工作流",
+        "自动化",
+        "幂等",
+        "重试",
+        "审计"
+      ],
+      "prompts": {
+        "trigger-example": "设计一个每周一发邮件报告的工作流，要添加错误重试和人工审批",
+        "output-format": "workflow.json + runbook.md"
+      },
+      "docs": "# N8N工作流设计器 - 设计企业级N8N工作流，支持幂等性、错误处理、日志审计、人工审批队列。\n\n## 触发词\n'设计工作流'、'N8N'、'工作流编排'、'自动化流程'、'添加重试机制'\n\n## 核心能力\n1. **幂等性设计** - 防止重跑时重复创建记录\n2. **错误处理** - 重试+backoff+最终通知\n3. **日志审计** - 每步run_id追踪\n4. **人工审批** - 失败项进入HITL队列\n\n## 使用方式\n```bash\n# 查看技能说明\ncat /opt/skills/n8n-workflow-automation/SKILL.md\n```"
+    },
+    {
+      "id": "strix-scan",
+      "name": "安全扫描套件",
+      "type": "security",
+      "entry": "strix-scan",
+      "path": "cli-tools/strix-scan.sh",
+      "docker_container": "skill-sandbox",
+      "description": "AI编排安全扫描套件，包含7个工具：nmap(端口扫描)、httpx(HTTP探针)、nikto(Web漏洞)、whatweb(技术识别)、dirb(目录暴破)、sqlmap(SQL注入)、wpscan(WordPress扫描)。支持recon综合侦察和full全量扫描模式。触发词：安全扫描、渗透测试、漏洞检测、端口扫描、SQL注入、目录枚举。",
+      "keywords": [
+        "安全",
+        "扫描",
+        "渗透",
+        "漏洞",
+        "nmap",
+        "httpx",
+        "nikto",
+        "whatweb",
+        "dirb",
+        "sqlmap",
+        "wpscan",
+        "recon",
+        "strix"
+      ],
+      "requires": [],
+      "source": "custom",
+      "version": "1.0.0",
+      "created_at": "2026-04-10",
+      "tools": [
+        {
+          "name": "nmap",
+          "desc": "端口扫描与服务识别",
+          "cmd": "strix-scan nmap <target>"
+        },
+        {
+          "name": "httpx",
+          "desc": "HTTP探针与技术指纹",
+          "cmd": "strix-scan httpx <target>"
+        },
+        {
+          "name": "nikto",
+          "desc": "Web服务器漏洞扫描",
+          "cmd": "strix-scan nikto <url>"
+        },
+        {
+          "name": "whatweb",
+          "desc": "Web技术栈识别",
+          "cmd": "strix-scan whatweb <url>"
+        },
+        {
+          "name": "dirb",
+          "desc": "目录暴破",
+          "cmd": "strix-scan dirb <url>"
+        },
+        {
+          "name": "sqlmap",
+          "desc": "SQL注入检测与利用",
+          "cmd": "strix-scan sqlmap <url>"
+        },
+        {
+          "name": "wpscan",
+          "desc": "WordPress安全扫描",
+          "cmd": "strix-scan wpscan <url>"
+        },
+        {
+          "name": "recon",
+          "desc": "综合侦察(nmap+whatweb+httpx)",
+          "cmd": "strix-scan recon <target>"
+        },
+        {
+          "name": "full",
+          "desc": "全量安全扫描",
+          "cmd": "strix-scan full <target>"
+        },
+        {
+          "name": "status",
+          "desc": "检查工具安装状态",
+          "cmd": "strix-scan status"
+        }
+      ]
+    },
+    {
+      "id": "agent-browser",
+      "name": "Agent Browser",
+      "type": "web",
+      "description": "Vercel的AI原生浏览器自动化工具，支持网页抓取、自动化操作、截图等功能",
+      "container": "skill-sandbox",
+      "entry_point": "/host/skills/cli-tools/agent-browser.sh",
+      "binary_path": "/usr/bin/agent-browser",
+      "version": "0.25.3",
+      "status": "active",
+      "install_method": "npm",
+      "install_date": "2026-04-12",
+      "config": {
+        "engine": "lightpanda",
+        "headless": true,
+        "timeout": 30000
+      },
+      "triggers": [
+        "打开网页",
+        "抓取网页",
+        "获取网页内容",
+        "网页截图",
+        "浏览器自动化",
+        "web抓取",
+        "网页操作",
+        "agent-browser"
+      ],
+      "help_url": "https://www.mintlify.com/vercel-labs/agent-browser"
+    }
+  ],
+  "updated_with": [
+    "scheduler_v3.5",
+    "orchestrator_v2.0",
+    "lark-cli_v1.0",
+    "registry_fix_v2.8"
+  ],
+  "upgrade_note": "Phase 1升级：description场景化 + version字段 + docs转Markdown + scripts_dir分离"
+}

@@ -1,0 +1,83 @@
+#!/bin/bash
+# Skill统一入口 v2.8 (日志中心集成)
+CLI_DIR="/root/skills/cli-tools"
+DB_FILE="/root/skills/db/skill_memory.db"
+REGISTRY="$HOME/skills/registry/skill_registry.json"
+
+sync_skill_to_docs() {
+    local skill_id="$1"
+    local info=$(jq -r --arg id "$skill_id" '.skills[] | select(.id == $id) | "\(.name)|\(.type)|\(.permissions)|\(.description)"' "$REGISTRY" 2>/dev/null)
+    if [ -z "$info" ] || [ "$info" = "null|null|null|null" ]; then return 1; fi
+    IFS='|' read -r name skill_type permissions desc <<< "$info"
+    local exists=$(sqlite3 "$DB_FILE" "SELECT COUNT(*) FROM skill_docs WHERE skill_id='$skill_id';")
+    if [ "$exists" -eq 0 ]; then
+        sqlite3 "$DB_FILE" "INSERT INTO skill_docs (skill_id, skill_name, skill_type, summary, permissions, health_score, created_at) VALUES ('$skill_id', '$name', '$skill_type', '$desc', '$permissions', 100, datetime('now'));" 2>/dev/null
+    fi
+}
+
+log_to_db() {
+    local skill_id="$1" action="$2" params="$3" status="$4" duration="$5"
+    local safe_params="${params//\'/\'\'}"
+    sqlite3 "$DB_FILE" "INSERT INTO skill_executions (skill_id, command, params, status, duration_ms) VALUES ('$skill_id', '$action', '$safe_params', '$status', $duration);" 2>/dev/null
+}
+
+route_skill() {
+    local skill_id="$1"; shift
+    local use_docker=false
+    local permissions=$(jq -r --arg id "$skill_id" '.skills[] | select(.id == $id) | .permissions' "$REGISTRY" 2>/dev/null)
+    if echo "$permissions" | grep -q "write"; then use_docker=true; fi
+    local start_time=$(date +%s%N)
+    local params="$*"
+    local exit_code=0
+    if [ "$use_docker" = true ]; then
+        "$CLI_DIR/skill_docker_runner.sh" "$skill_id" "$@"
+        exit_code=$?
+    else
+        "$CLI_DIR/${skill_id}.sh" "$@"
+        exit_code=$?
+    fi
+    local end_time=$(date +%s%N)
+    local duration=$(( (end_time - start_time) / 1000000 ))
+    local status="success"
+    [ $exit_code -ne 0 ] && status="failed"
+    log_to_db "$skill_id" "${params%% *}" "$params" "$status" "$duration"
+    [ $exit_code -eq 0 ] && sync_skill_to_docs "$skill_id"
+    return $exit_code
+}
+
+show_stats() {
+    sqlite3 "$DB_FILE" "SELECT skill_id, COUNT(*) as total_calls FROM skill_executions GROUP BY skill_id ORDER BY total_calls DESC;"
+}
+
+logs_cmd() {
+    local cmd="$2"
+    local limit="${3:-20}"
+    case "$cmd" in
+        recent) /root/skills/cli-tools/log_collect.sh recent "$limit" ;;
+        errors) /root/skills/cli-tools/log_collect.sh errors ;;
+        stats) /root/skills/cli-tools/log_collect.sh stats ;;
+        scheduler) /root/skills/cli-tools/log_collect.sh scheduler "$limit" ;;
+        skill) /root/skills/cli-tools/log_collect.sh skill "$limit" ;;
+        collect) /root/skills/cli-tools/log_collect.sh scheduler; /root/skills/cli-tools/log_collect.sh skill ;;
+        *) echo "用法: skill logs [recent N|errors|stats|scheduler|skill|collect]"
+           echo "  recent N   - 最近N条日志 (默认20)"
+           echo "  errors     - 仅显示错误日志"
+           echo "  stats      - 日志统计"
+           echo "  scheduler  - 收集调度器日志"
+           echo "  skill      - 收集Skill执行日志"
+           echo "  collect    - 收集所有日志到数据库"
+    esac
+}
+
+case "$1" in
+    list) jq -r '.skills[] | "✓ \(.name) (\(.id)) [\(.type)] - \(.description)"' "$REGISTRY" ;;
+    stats) show_stats ;;
+    sync) echo "🔄 同步所有Skill到skill_docs表..."
+          jq -r '.skills[].id' "$REGISTRY" | while read sid; do sync_skill_to_docs "$sid"; done
+          echo "✅ 同步完成" ;;
+    log) shift; log_to_db "$@" ;;
+    logs) logs_cmd "$@" ;;
+    query) shift; case "$1" in all) sqlite3 -header -column "$DB_FILE" "SELECT skill_id, skill_name, skill_type, permissions, health_score FROM skill_docs ORDER BY skill_type;" ;; health) sqlite3 -header -column "$DB_FILE" "SELECT skill_id, skill_name, health_score FROM skill_docs WHERE health_score < 100;" ;; failed) sqlite3 -header -column "$DB_FILE" "SELECT skill_id, command, created_at FROM skill_executions WHERE status='failed' ORDER BY created_at DESC LIMIT 10;" ;; *) echo "用法: skill query {all|health|failed}" ;; esac ;;
+    *) [ $# -lt 1 ] && { echo "用法: skill <skill_id> <命令>"; echo "     skill list/stats/sync/log/logs"; exit 1; }
+       route_skill "$@" ;;
+esac

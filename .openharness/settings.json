@@ -1,0 +1,227 @@
+{
+  "api_key": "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",
+  "model": "openrouter/free",
+  "max_tokens": 16384,
+  "base_url": "https://openrouter.ai/api/v1",
+  "api_format": "openai",
+  "provider": "openai",
+  "active_profile": "openrouter-free",
+  "profiles": {
+    "claude-api": {
+      "label": "Anthropic-Compatible API",
+      "provider": "anthropic",
+      "api_format": "anthropic",
+      "auth_source": "anthropic_api_key",
+      "default_model": "claude-sonnet-4-6",
+      "base_url": null,
+      "last_model": null,
+      "credential_slot": null,
+      "allowed_models": []
+    },
+    "claude-subscription": {
+      "label": "Claude Subscription",
+      "provider": "anthropic_claude",
+      "api_format": "anthropic",
+      "auth_source": "claude_subscription",
+      "default_model": "claude-sonnet-4-6",
+      "base_url": null,
+      "last_model": null,
+      "credential_slot": null,
+      "allowed_models": []
+    },
+    "openai-compatible": {
+      "label": "OpenAI-Compatible API",
+      "provider": "openai",
+      "api_format": "openai",
+      "auth_source": "openai_api_key",
+      "default_model": "gpt-5.4",
+      "base_url": null,
+      "last_model": null,
+      "credential_slot": null,
+      "allowed_models": []
+    },
+    "codex": {
+      "label": "Codex Subscription",
+      "provider": "openai_codex",
+      "api_format": "openai",
+      "auth_source": "codex_subscription",
+      "default_model": "gpt-5.4",
+      "base_url": null,
+      "last_model": null,
+      "credential_slot": null,
+      "allowed_models": []
+    },
+    "copilot": {
+      "label": "GitHub Copilot",
+      "provider": "copilot",
+      "api_format": "copilot",
+      "auth_source": "copilot_oauth",
+      "default_model": "gpt-5.4",
+      "base_url": null,
+      "last_model": null,
+      "credential_slot": null,
+      "allowed_models": []
+    },
+    "moonshot": {
+      "label": "Moonshot (Kimi)",
+      "provider": "moonshot",
+      "api_format": "openai",
+      "auth_source": "moonshot_api_key",
+      "default_model": "kimi-k2.5",
+      "base_url": "https://api.moonshot.cn/v1",
+      "last_model": null,
+      "credential_slot": null,
+      "allowed_models": []
+    },
+    "openrouter-free": {
+      "label": "OpenRouter Free",
+      "provider": "openai",
+      "api_format": "openai",
+      "auth_source": "OPENROUTER_API_KEY",
+      "default_model": "openrouter/free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "last_model": "openrouter/free",
+      "credential_slot": null,
+      "allowed_models": []
+    }
+  },
+  "max_turns": 200,
+  "system_prompt": null,
+  "permission": {
+    "mode": "full_auto",
+    "allowed_tools": [],
+    "denied_tools": [],
+    "path_rules": [
+      {
+        "pattern": "/etc/*",
+        "allow": false
+      },
+      {
+        "pattern": "/root/.ssh/*",
+        "allow": false
+      },
+      {
+        "pattern": "/root/.bashrc",
+        "allow": false
+      },
+      {
+        "pattern": "/root/.bash_profile",
+        "allow": false
+      },
+      {
+        "pattern": "/root/skills/core/*",
+        "allow": false
+      },
+      {
+        "pattern": "/root/skills/db/*",
+        "allow": false
+      },
+      {
+        "pattern": "/root/skills/registry/*",
+        "allow": false
+      },
+      {
+        "pattern": "/usr/local/bin/*",
+        "allow": false
+      },
+      {
+        "pattern": "/var/log/*",
+        "allow": false
+      },
+      {
+        "pattern": "/etc/crontab",
+        "allow": false
+      },
+      {
+        "pattern": "/etc/cron.d/*",
+        "allow": false
+      },
+      {
+        "pattern": "/root/skills/output/*",
+        "allow": true
+      },
+      {
+        "pattern": "/tmp/*",
+        "allow": true
+      },
+      {
+        "pattern": "/root/.ohmo/*",
+        "allow": true
+      }
+    ],
+    "denied_commands": [
+      "rm *",
+      "rm -rf *",
+      "rmdir *",
+      "shutdown*",
+      "reboot*",
+      "poweroff*",
+      "halt*",
+      "mkfs*",
+      "fdisk*",
+      "dd *",
+      "chmod 777*",
+      "chown *",
+      "iptables*",
+      "ufw*",
+      "firewall*",
+      "docker rm *",
+      "docker rmi *",
+      "docker system prune*",
+      "pip uninstall*",
+      "apt-get remove*",
+      "mv /*",
+      "cp /*",
+      "crontab -r*",
+      "systemctl stop*",
+      "systemctl disable*",
+      "kill -9 1",
+      "kill -9 *"
+    ],
+    "disallowed_tools": [
+      "bash"
+    ]
+  },
+  "hooks": {},
+  "memory": {
+    "enabled": true,
+    "max_files": 5,
+    "max_entrypoint_lines": 200
+  },
+  "sandbox": {
+    "enabled": false,
+    "fail_if_unavailable": false,
+    "enabled_platforms": [],
+    "network": {
+      "allowed_domains": [],
+      "denied_domains": []
+    },
+    "filesystem": {
+      "allow_read": [],
+      "deny_read": [],
+      "allow_write": [
+        "/root/skills/output",
+        "/tmp",
+        "/root/.ohmo"
+      ],
+      "deny_write": [
+        "/etc",
+        "/root/.ssh",
+        "/root/skills/core",
+        "/root/skills/db",
+        "/usr/local/bin",
+        "/var/log"
+      ]
+    }
+  },
+  "enabled_plugins": {},
+  "mcp_servers": {},
+  "theme": "default",
+  "output_style": "default",
+  "vim_mode": false,
+  "voice_mode": false,
+  "fast_mode": false,
+  "effort": "medium",
+  "passes": 1,
+  "verbose": false
+}

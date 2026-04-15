@@ -1,0 +1,20 @@
+{
+  "provider_profile": "openrouter-free",
+  "enabled_channels": [
+    "feishu"
+  ],
+  "session_routing": "chat-thread",
+  "send_progress": true,
+  "send_tool_hints": true,
+  "permission_mode": "full_auto",
+  "sandbox_enabled": false,
+  "log_level": "INFO",
+  "channel_configs": {
+    "feishu": {
+      "app_id": "cli_a90b48af79b89bd3",
+      "app_secret": "UfjvAC01SAOeXtfU1tOD2edxCBurIJZN",
+      "encrypt_key": "",
+      "verification_token": ""
+    }
+  }
+}

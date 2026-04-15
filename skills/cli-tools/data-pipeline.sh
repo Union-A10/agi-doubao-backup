@@ -1,0 +1,1 @@
+/root/skills/cli-tools/cron-pipeline.sh

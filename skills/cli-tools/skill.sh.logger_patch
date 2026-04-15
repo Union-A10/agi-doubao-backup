@@ -1,0 +1,6 @@
+# 日志记录函数（修复）
+log_to_db() {
+    local skill_id="$1" action="$2" params="$3" status="$4" duration="$5"
+    local safe_params="${params//\'/\'\'}"
+    sqlite3 "$DB_FILE" "INSERT INTO skill_executions (skill_id, command, params, status, duration_ms) VALUES ('$skill_id', '$action', '$safe_params', '$status', $duration);" 2>/dev/null
+}

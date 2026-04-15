@@ -1,0 +1,31 @@
+--- v2.2
++++ v2.3
+@@ -1,10 +1,20 @@
+ #!/bin/bash
+-# Skill统一入口 v2.2
++# Skill统一入口 v2.3 - 智能重试机制
+ SCRIPT_DIR="$(cd "$(dirname \"\$0\")" \u0026\u0026 pwd)"
+ CLI_DIR="\$SCRIPT_DIR"
+ DB_FILE="\$HOME/skills/db/skill_memory.db"
+ REGISTRY="\$HOME/skills/registry/skill_registry.json"
++source "\$CLI_DIR/skill_error_handler.sh" 2>/dev/null
++source "\$CLI_DIR/skill_retry.sh" 2>/dev/null
++
++# 默认重试次数（可通过环境变量覆盖）
++SKILL_MAX_RETRIES=\${SKILL_MAX_RETRIES:-3}
++
++log_to_db() {
++  sqlite3 "\$DB_FILE" "INSERT INTO skill_executions(skill_id,command,params,status,duration_ms,retry_count) VALUES('\$1','\$2','\${3//\'/'\'\'}','\$4',\$5,\${6:-0})" 2>/dev/null
++}
++
+ if [ ! -f "\$REGISTRY" ]; then echo "❌ 错误: Registry文件不存在"; exit 1; fi
+
+-log_to_db() {
+-    local skill_id="\$1" action="\$2" params="\$3" status="\$4" duration="\$5"
+-    local safe_params="\${params//\'/\'\'}"
+-    sqlite3 "\$DB_FILE" "INSERT INTO skill_executions (skill_id, command, params, status, duration_ms) VALUES ('\$skill_id', '\$action', '\$safe_params', '\$status', \$duration);" 2>/dev/null
+-}
+-
+ route_skill() {
+     local skill_id="\$1"; shift
+     local use_docker=false

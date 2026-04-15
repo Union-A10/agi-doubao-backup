@@ -1,0 +1,75 @@
+#!/bin/bash
+# Skill统一入口 v2.6 - 智能重试机制
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CLI_DIR="$SCRIPT_DIR"
+DB_FILE="$HOME/skills/db/skill_memory.db"
+REGISTRY="$HOME/skills/registry/skill_registry.json"
+
+source "$CLI_DIR/skill_error_handler.sh" 2>/dev/null
+source "$CLI_DIR/skill_retry.sh" 2>/dev/null
+
+execute_skill() {
+    local skill_id="$1"; shift; local output=""; local exit_code=0
+    local permissions=$(jq -r --arg id "$skill_id" '.skills[] | select(.id == $id) | .permissions' "$REGISTRY" 2>/dev/null)
+    if echo "$permissions" | grep -q "write"; then
+        output=$("$CLI_DIR/skill_docker_runner.sh" "$skill_id" "$@" 2>&1); exit_code=$?
+    else
+        output=$(execute_skill "$skill_id" "$@" 2>&1); exit_code=$?
+    fi
+    echo "$output"; return $exit_code
+}
+
+
+[ ! -f "$REGISTRY" ] && { echo "Registry不存在"; exit 1; }
+
+log_to_db() {
+    local skill_id="$1" action="$2" params="$3" status="$4" duration="$5" retry_count="${6:-0}"
+    local safe_params="${params//\'/\'\'}"
+    local final_status="$status"
+    [ "$retry_count" -gt 0 ] && [ "$status" = "success" ] && final_status="retry_success"
+    sqlite3 "$DB_FILE" "INSERT INTO skill_executions(skill_id,command,params,status,duration_ms,retry_count) VALUES('$skill_id','$action','$safe_params','$final_status',$duration,$retry_count);" 2>/dev/null
+}
+
+route_skill() {
+    local skill_id="$1"; shift
+    local max_retries=3
+    local attempt=0 retry_count=0
+    local start_time=$(date +%s%N)
+    local params="$*"
+    
+    while [ $attempt -lt $max_retries ]; do
+        attempt=$((attempt + 1))
+        
+        # 核心路由逻辑
+        set +e
+        execute_skill "$skill_id" "$@"
+        local exit_code=$?
+        set -e
+        
+        if [ $exit_code -eq 0 ]; then
+            local end_time=$(date +%s%N)
+            local duration=$(( (end_time - start_time) / 1000000 ))
+            log_to_db "$skill_id" "${params%% *}" "$params" "success" "$duration" "$retry_count"
+            [ $retry_count -gt 0 ] && echo -e "\n[✅] 经过${retry_count}次重试后成功" >&2
+            return 0
+        fi
+        
+        retry_count=$((retry_count + 1))
+        if [ $attempt -lt $max_retries ]; then
+            local backoff=$(( 2 ** (attempt - 1) ))
+            echo -e "\n[⚠️] ${skill_id} 第${attempt}次失败，${backoff}秒后重试..." >&2
+            sleep $backoff
+        else
+            echo -e "\n[❌] ${skill_id} 已重试${max_retries}次，最终失败" >&2
+            local end_time=$(date +%s%N)
+            local duration=$(( (end_time - start_time) / 1000000 ))
+            log_to_db "$skill_id" "${params%% *}" "$params" "failed" "$duration" "$retry_count"
+            return $exit_code
+        fi
+    done
+}
+case "$1" in
+    list) jq -r '.skills[] | "\(.name) (\(.id)) [\(.type)] - \(.description)"' "$REGISTRY" ;;
+    stats) sqlite3 "$DB_FILE" "SELECT skill_id,COUNT(*) FROM skill_executions GROUP BY skill_id ORDER BY COUNT(*) DESC;" ;;
+    *) route_skill "$@" ;;
+esac

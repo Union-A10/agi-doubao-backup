@@ -1,0 +1,9 @@
+{
+  "name": "daily-sysmon",
+  "schedule": "0 9 * * *",
+  "skill_id": "sysmon",
+  "command": "status",
+  "description": "每日9点系统巡检",
+  "enabled": true,
+  "created_at": "2026-04-12T15:00:00+08:00"
+}

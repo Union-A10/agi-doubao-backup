@@ -1,0 +1,1 @@
+/root/skills/registry/skill_registry.sh

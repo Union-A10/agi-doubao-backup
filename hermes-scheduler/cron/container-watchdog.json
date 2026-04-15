@@ -1,0 +1,15 @@
+{
+  "name": "container-watchdog",
+  "description": "容器进程守护：超过阈值自动重启，由systemd timer驱动",
+  "schedule": "*:0/5",
+  "skill": "system",
+  "command": "bash /root/hermes-scheduler/container-watchdog.sh",
+  "enabled": true,
+  "driver": "systemd",
+  "timer_unit": "hermes-watchdog.timer",
+  "service_unit": "hermes-watchdog.service",
+  "tags": ["monitor", "docker", "watchdog", "systemd"],
+  "author": "AGI-DouBao",
+  "created": "2026-04-12",
+  "updated": "2026-04-12"
+}

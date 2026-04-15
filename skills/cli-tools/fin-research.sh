@@ -1,0 +1,1 @@
+/root/skills/core/fin-research/fin-research.sh

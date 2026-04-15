@@ -1,0 +1,9 @@
+{
+  "name": "daily-astock",
+  "schedule": "5 15 * * 1-5",
+  "skill_id": "astock_feishu",
+  "command": "report",
+  "description": "工作日收盘A股推送",
+  "enabled": true,
+  "created_at": "2026-04-12T15:00:00+08:00"
+}

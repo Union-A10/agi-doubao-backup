@@ -1,0 +1,48 @@
+{
+  "version": "1.2.0",
+  "last_updated": "2026-03-17",
+  "skills": [
+    {
+      "id": "hunyuan3d",
+      "name": "腾讯混元3D",
+      "type": "cli",
+      "category": "media_generation",
+      "entry_point": "~/skills/cli-tools/hunyuan3d.sh",
+      "commands": {
+        "submit": "submit",
+        "query": "query"
+      },
+      "status": "active"
+    },
+    {
+      "id": "media_tool",
+      "name": "媒体工具",
+      "type": "cli",
+      "category": "media_processing",
+      "description": "图片/视频处理",
+      "entry_point": "~/skills/cli-tools/media-tool.sh",
+      "commands": {
+        "resize": "resize",
+        "thumb": "thumb",
+        "format": "format",
+        "info": "info",
+        "extract-audio": "extract-audio",
+        "thumbnail": "thumbnail"
+      },
+      "status": "active"
+    },
+    {
+      "id": "sysmon",
+      "name": "系统监控",
+      "type": "cli",
+      "category": "system",
+      "description": "系统状态监控（CPU/内存/磁盘/负载）",
+      "entry_point": "~/skills/cli-tools/sysmon.sh",
+      "commands": {
+        "status": "status",
+        "top": "top"
+      },
+      "status": "active"
+    }
+  ]
+}

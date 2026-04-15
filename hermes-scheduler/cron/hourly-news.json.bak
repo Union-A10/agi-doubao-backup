@@ -1,0 +1,9 @@
+{
+  "name": "hourly-news",
+  "schedule": "0 */2 * * *",
+  "command": "/root/skills/cli-tools/news-merged.sh",
+  "description": "每2小时推送三源新闻(抖音+头条+腾讯)到飞书",
+  "enabled": true,
+  "notify": true,
+  "chat_id": "oc_f2235f21517a2ba3c099b8acbdd160fd"
+}

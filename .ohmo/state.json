@@ -1,0 +1,11 @@
+{
+  "running": true,
+  "pid": 1277014,
+  "active_sessions": 0,
+  "provider_profile": "openrouter-free",
+  "enabled_channels": [
+    "feishu"
+  ],
+  "last_error": null,
+  "bootstrap_seeded": true
+}
